@@ -78,7 +78,7 @@ Die Zahlen der Vormessung (Befunde 1, 3 und 6) stammen aus Messungen außerhalb 
 - **Schranken sind weit, wenn viele ausscheiden.** Sie sagen nicht, wo zwischen ihnen die Wahrheit liegt (Peterson 1976, nicht gelesen, nur als Hinweis auf Schranken für gemeinsame Verteilungen genannt).
 - **φ ist ein gemeinsamer Anteil für alle Ausgeschiedenen;** der Kipppunkt gilt für diese Annahme und das Raster 0,01, nicht für beliebige Abhängigkeiten.
 - **Gegenstück:** Candès, Lei und Ren (JRSS B 2023, im Volltext gelesen) schließen informative Zensierung ausdrücklich aus; ihre Überdeckungszusage gilt nur bei unabhängiger Zensierung. Diese Demo ist nicht ihre Methode.
-- **Kein Fremdpaket-Vergleich.** Kaplan–Meier ist selbst geschrieben und gegen Bruchrechnung, Zählung und Aufzählung geprüft, nicht gegen `lifelines`. Die App ist im Browser nicht bei Telefonbreite und im dunklen Design geprüft.
+- **Kein Fremdpaket-Vergleich.** Kaplan–Meier ist ohne Fremdpaket geschrieben und gegen Bruchrechnung, Zählung und Aufzählung geprüft, nicht gegen `lifelines`. Die App ist im Browser nicht bei Telefonbreite und im dunklen Design geprüft.
 
 ## Tests
 
