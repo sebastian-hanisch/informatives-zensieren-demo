@@ -226,8 +226,9 @@ with d2:
 st.info(
     "**Was gezeigt ist und was nicht.** Tsiatis (1975, im Original gelesen, Satz 2, S. 21) zeigt für konkurrierende Todesursachen: Zu jeder glatten gemeinsamen Verteilung der latenten Zeiten gibt es eine mit unabhängigen Zeiten, "
     "die dieselben beobachtbaren Teilüberlebensfunktionen liefert. Dass dasselbe für das Ausscheiden aus der Beobachtung gilt, wenn man es als zweite „Ursache“ neben der Abholung liest, und dass Kaplan–Meier dann die Ersatzwelt schätzt, "
-    "ist **unser Schluss**, nicht Tsiatis' Aussage. Der Satz gilt für stetige, glatte Verteilungen; die Rechnung hier ist stetig, das Tagesraster unten liegt außerhalb. Mit Zusatzannahmen (etwa einer Kopplungsfamilie) kann sich Unabhängigkeit "
-    "wieder erkennen lassen (Heckman und Honoré 1989, nicht gelesen). Das Gegenstück: Candès, Lei und Ren (2023, im Volltext gelesen) schließen informative Zensierung ausdrücklich aus; ihre Überdeckungszusage gilt nur bei unabhängiger Zensierung."
+    "ist **unser Schluss**, nicht Tsiatis' Aussage. Der Satz gilt für stetige, glatte Verteilungen; die Rechnung hier ist stetig, das Tagesraster unten liegt außerhalb. Mit Zusatzannahmen kann die gemeinsame Verteilung trotzdem bestimmt sein, "
+    "etwa mit einer vollständig bekannten Copula (Zheng und Klein 1995) oder mit Merkmalen, die strukturiert eingehen (Heckman und Honoré 1989). Das Gegenstück: Candès, Lei und Ren (2023) setzen voraus, dass die Zensierung bei gegebenen Merkmalen "
+    "unabhängig ist, und lassen informative Zensierung ausdrücklich offen; ihre Überdeckungszusage steht unter dieser Annahme."
 )
 if meas.get("worlds"):
     st.markdown(f"**Eingefrorene Messung: Kaplan–Meier gegen Ersatzwelt** ({meas['worlds'][0]['n_world']} Container je Stichprobe, {meas['worlds'][0]['seeds']} feste Zufalls-Seeds, Mittel ± Standardfehler über die Seeds)")
@@ -252,7 +253,7 @@ st.markdown("---")
 st.subheader("🔬 Experiment 4: Kipppunkt eines Schlusses")
 st.markdown(
     "Die Frage: **Wie viele der Ausgeschiedenen müssten in Wahrheit sofort abgegangen sein, damit ein Schluss kippt?** Der Anteil **φ** ist eine **benannte Annahme**, keine Schätzung aus den Daten: "
-    "Der Anteil φ jedes Ausgeschiedenen geht bei seiner Zeit des Ausscheidens ab, der Rest bleibt im Risiko. φ = 0 ist Kaplan–Meier, φ = 1 die untere Schranke. "
+    "Der Anteil φ jedes Ausgeschiedenen geht bei seiner Zeit des Ausscheidens ab, der Rest (1 − φ) wird dort wie bisher zensiert. φ = 0 ist Kaplan–Meier, φ = 1 die untere Schranke. "
     "Das Modell (ein gemeinsamer Anteil φ für alle Ausgeschiedenen) ist ein einfaches Beispiel, kein Standard."
 )
 t1, t2 = st.columns(2)
@@ -303,7 +304,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 
 **Grenzen**
 - Zwei Mechanismen, eine Verteilungsfamilie, ein gemeinsamer Anteil φ für alle Ausgeschiedenen (Experiment 4). Keine Merkmale, keine Gruppen, keine Intervalle.
-- Tsiatis 1975 behandelt Todesursachen, nicht Zensierung: Die Übertragung auf das Ausscheiden ist unser Schluss. Heckman/Honoré 1989 und Peterson 1976 (Schranken) sind nicht gelesen und nur als Hinweis genannt.
+- Tsiatis 1975 behandelt Todesursachen, nicht Zensierung: Die Übertragung auf das Ausscheiden ist unser Schluss.
 - Der Kaplan–Meier-Code ist selbst geschrieben und gegen eine exakte Bruchrechnung und gegen eine Zählung (Schranken) geprüft, nicht gegen ein Fremdpaket (`lifelines` ist nicht Teil des Test-Setups).
 
 **Bekannte Probleme und Unsicherheiten**
@@ -365,8 +366,9 @@ $$S_{\mathrm{obs}}(t) = S(\min(t,d)) - \max\!\big(f - S(t/q),\,0\big), \qquad q_
 Regel „Ereignis zuerst“: $\hat S = \prod_k (1 - e_k/R_k)$; Regel „Zensierung zuerst“: $\hat S = \prod_k (1 - e_k/(R_k - c_k))$.
 
 **Literatur.** A. A. Tsiatis (1975), A nonidentifiability aspect of the problem of competing risks, Proceedings of the National Academy of Sciences 72(1), 20–22 (im Original gelesen; Satz 2, S. 21).
-E. Candès, L. Lei, Z. Ren (2023), Conformalized survival analysis, Journal of the Royal Statistical Society B (arXiv 2103.09763v3, im Volltext gelesen; informative Zensierung ausdrücklich ausgeschlossen).
-Nicht gelesen, nur als Hinweis aus Suchergebnissen: A. V. Peterson (1976), Bounds for a joint distribution function with fixed sub-distribution functions, PNAS 73(1); J. J. Heckman, B. E. Honoré (1989), The identifiability of the competing risks model, Biometrika.
+E. Candès, L. Lei, Z. Ren (2023), Conformalized survival analysis, Journal of the Royal Statistical Society B (arXiv 2103.09763v3; Annahme bedingt unabhängiger Zensierung, informative Zensierung ausdrücklich offengelassen).
+J. J. Heckman, C. R. Taber (1994), Econometric mixture models and more general models for unobservables in duration analysis: Satz von Cox und Tsiatis und Identifikation mit Merkmalen nach Heckman und Honoré (1989).
+C. Czado, I. Van Keilegom, Dependent censoring based on copulas (arXiv 2104.06872): Nicht-Identifizierbarkeit ohne Modell, bekannte Copula nach Zheng und Klein (1995). Heckman/Honoré und Zheng/Klein sind nach diesen beiden Arbeiten zitiert.
         """
     )
 

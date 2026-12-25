@@ -39,7 +39,7 @@ Die Verweilzeit D ist lognormal (Median 4 Tage, σ = 0,9). Ein Anteil f der Cont
 **Die zwei Schranken.** Untere Schranke: jeder Ausgeschiedene geht in Wahrheit sofort ab, sein Ereignis liegt bei seiner Zeit des Ausscheidens. Obere Schranke: er bleibt für immer. Beide sind der Anteil der Zeiten, die länger als t dauern: Ŝ_u(t) = #{T_i > t}/n und Ŝ_o(t) = 1 − #{δ_i = 1, T_i ≤ t}/n.
 Kaplan–Meier liegt dazwischen. Die obere Schranke des Medians ist unendlich, wenn weniger als die Hälfte der Container eine gesehene Abholung zeigt.
 
-**Die Annahme φ (Experiment 4).** Der Anteil φ der Ausgeschiedenen geht in Wahrheit sofort ab, der Rest bleibt im Risiko (gewichtete Kurve). φ = 0 ist Kaplan–Meier, φ = 1 die untere Schranke. Das ist ein **einfaches Modell** (ein gemeinsamer Anteil für alle Ausgeschiedenen), kein Standard.
+**Die Annahme φ (Experiment 4).** Der Anteil φ der Ausgeschiedenen geht in Wahrheit sofort ab, der Rest (1 − φ) wird wie bisher zensiert (gewichtete Kurve). φ = 0 ist Kaplan–Meier, φ = 1 die untere Schranke. Das ist ein **einfaches Modell** (ein gemeinsamer Anteil für alle Ausgeschiedenen), kein Standard.
 
 **Die Ersatzwelt (Experiment 3, unser Schluss aus Tsiatis 1975).** Aus den beobachtbaren Teildichten von „Abholung gesehen“ und „ausgeschieden“ folgen die Hazards h_E = q_E/S_obs und h_C = q_C/S_obs. Die Welt B mit **unabhängiger** Abholzeit (Überleben S_B = exp(−∫ h_E)) und Ausscheidezeit (S_C = exp(−∫ h_C))
 erzeugt dieselben beobachtbaren Daten wie Welt A, hat aber eine andere Wahrheit. Kaplan–Meier schätzt S_B. Alle Formeln stehen im Expander **📐 Mathematische Formulierung** der App.
@@ -74,10 +74,10 @@ Die Zahlen der Vormessung (Befunde 1, 3 und 6) stammen aus Messungen außerhalb 
 - **Zwei gewählte Mechanismen, eine Verteilungsfamilie.** Alle Zahlen gelten für lognormale Verweilzeiten (Median 4, σ = 0,9), n = 300 (Messung) und die gemessenen Zeilen. Der Mechanismus „kurz vor der Abholung“ ist ein Beispiel; „zu lang geschätzt“ gilt in dieser Demo für ihn, nicht für jeden Mechanismus (der zweite Mechanismus kehrt die Richtung bei f = 50 % und q = 30 % um).
 - **Tsiatis behandelt Todesursachen, nicht Zensierung.** Der Satz (Tsiatis 1975, PNAS 72(1), 20–22, im Original gelesen, Satz 2, S. 21): Zu jeder glatten gemeinsamen Verteilung der latenten Zeiten gibt es eine mit unabhängigen Zeiten, die dieselben beobachtbaren Teilüberlebensfunktionen liefert.
   Dass das Ausscheiden aus der Beobachtung als zweite „Ursache“ gelesen werden darf und Kaplan–Meier dann die Ersatzwelt schätzt, ist **unser Schluss**; die Rechnung dieser Demo belegt ihn für die zwei gewählten Mechanismen (Zahlen oben), nicht allgemein. Der Satz gilt für stetige, glatte Verteilungen; das Tagesraster liegt außerhalb. Kovariaten kommen bei Tsiatis nicht vor.
-- **Mit Zusatzannahmen kann sich Unabhängigkeit erkennen lassen** (Kopplungsfamilie; Heckman und Honoré 1989, nicht gelesen). „Aus den Daten allein nicht prüfbar“ meint Daten der Form (Zeit, Ereignis) ohne weitere Annahmen.
-- **Schranken sind weit, wenn viele ausscheiden.** Sie sagen nicht, wo zwischen ihnen die Wahrheit liegt (Peterson 1976, nicht gelesen, nur als Hinweis auf Schranken für gemeinsame Verteilungen genannt).
+- **Mit Zusatzannahmen kann die gemeinsame Verteilung bestimmt sein:** etwa mit einer vollständig bekannten Copula (Zheng und Klein 1995, zitiert nach [Czado und Van Keilegom](https://arxiv.org/abs/2104.06872)) oder mit Merkmalen, die strukturiert eingehen (Heckman und Honoré 1989, zitiert nach Heckman und Taber, [Überblick](https://users.ssc.wisc.edu/~ctaber/Papers/identsurv.pdf)). „Aus den Daten allein nicht prüfbar“ meint Daten der Form (Zeit, Ereignis) ohne weitere Annahmen.
+- **Schranken sind weit, wenn viele ausscheiden.** Sie sagen nicht, wo zwischen ihnen die Wahrheit liegt.
 - **φ ist ein gemeinsamer Anteil für alle Ausgeschiedenen;** der Kipppunkt gilt für diese Annahme und das Raster 0,01, nicht für beliebige Abhängigkeiten.
-- **Gegenstück:** Candès, Lei und Ren (JRSS B 2023, im Volltext gelesen) schließen informative Zensierung ausdrücklich aus; ihre Überdeckungszusage gilt nur bei unabhängiger Zensierung. Diese Demo ist nicht ihre Methode.
+- **Gegenstück:** Candès, Lei und Ren (JRSS B 2023, [arXiv 2103.09763](https://arxiv.org/abs/2103.09763)) setzen voraus, dass die Zensierung bei gegebenen Merkmalen unabhängig vom Ereignis ist, und lassen informative Zensierung ausdrücklich offen; ihre Überdeckungszusage steht unter dieser Annahme. Diese Demo ist nicht ihre Methode.
 - **Kein Fremdpaket-Vergleich.** Kaplan–Meier ist ohne Fremdpaket geschrieben und gegen Bruchrechnung, Zählung und Aufzählung geprüft, nicht gegen `lifelines`. Die App ist im Browser nicht bei Telefonbreite und im dunklen Design geprüft.
 
 ## Tests
@@ -110,12 +110,12 @@ Die Zahlen der Vormessung (Befunde 1, 3 und 6) stammen aus Messungen außerhalb 
 
 ## Bewusst nicht umgesetzt
 
-- **Schranken für die gemeinsame Verteilung** nach Peterson (1976) und **Kopplungsfamilien** (Heckman und Honoré 1989): beide Quellen sind nicht gelesen.
+- **Identifizierende Zusatzannahmen** (bekannte Copula, Merkmale in einem strukturierten Modell): nicht umgesetzt.
 - **Konfidenzbänder für die Schranken** und Unsicherheit des Kipppunkts je Stichprobe: Die Demo zeigt Spannen über feste Zufalls-Seeds, keine Intervalle.
 - **Kovariaten, Gruppen, Gewichtung nach Zensierwahrscheinlichkeit:** nicht umgesetzt.
 - **Ein Mechanismus aus echten Daten** oder weitere Mechanismen: nicht gemessen; die zwei Mechanismen sind gewählte Beispiele.
 - **Der Mechanismus als kausales Diagramm**: nicht umgesetzt und nicht verlinkt.
-- **Konforme Grenzen** (Candès, Lei, Ren): nur als Gegenstück genannt; die Methode setzt unabhängige Zensierung voraus und ist nicht Teil der Demo.
+- **Konforme Grenzen** (Candès, Lei, Ren): nur als Gegenstück genannt; die Methode setzt bei gegebenen Merkmalen unabhängige Zensierung voraus und ist nicht Teil der Demo.
 
 ## Lokal ausführen
 
