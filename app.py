@@ -74,6 +74,19 @@ Weiter unten: vier **🔬 Experimente** (Schranken von Hand, Anteil f, zwei Welt
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/aussteiger-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Die Demo zeigt an erfundenen Containerdaten, was geschieht, wenn Container gerade deshalb aus der Beobachtung aussteigen, weil sie bald abgeholt würden. Die übliche Rechnung behandelt sie so, als verhielten sie sich wie die, die noch beobachtet werden, und schätzt die Verweilzeit dann zu lang. Bei einer anderen Art des Aussteigens kann sie zu kurz schätzen.
+
+Aus der beobachteten Zeit und dem Vermerk, ob abgeholt wurde, lässt sich ohne weitere Annahmen nicht ablesen, ob ein solcher Zusammenhang besteht. Was bleibt: zwei **Grenzwerte** berechnen, zwischen denen die Wahrheit der beobachteten Container liegt, wenn jeder Aussteiger erst danach abgeholt wird, oder **Annahmen** über die Aussteiger offen durchspielen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/aussteiger-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Demo", expanded=True):
     st.markdown(
         """
@@ -316,6 +329,22 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/aussteiger-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist für jeden von $n$ Containern eine beobachtete Zeit $T_i$ und ein Kennzeichen $\delta_i$ (1: Abholung gesehen, 0: vorzeitig ausgeschieden). Gesucht ist die Überlebensfunktion $S(t)$ der wahren Verweilzeit $D$ und ihr Median.
+
+| Symbol | Bedeutung |
+|---|---|
+| $T_i$, $\delta_i$ | beobachtete Zeit und Kennzeichen von Container $i$ |
+| $\hat S$, $\hat S_{\mathrm{u}}$, $\hat S_{\mathrm{o}}$ | Kaplan–Meier, untere und obere Schranke |
+| $\varphi$ | angenommener Anteil der Ausgeschiedenen, die in Wahrheit sofort abgehen |
+| $S_B$, $S_C$ | Abholung und Ausscheiden in der unabhängigen Ersatzwelt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/aussteiger-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind für $n$ Container die beobachteten Zeiten $T_i$ und Kennzeichen $\delta_i$ (1: Abholung gesehen, 0: vorzeitig ausgeschieden). Gesucht ist die Überlebensfunktion $S(t)$ der wahren Verweilzeit $D$
